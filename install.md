@@ -1,0 +1,56 @@
+# Installing adlib
+
+adlib is a single binary for macOS and Linux. On Windows it runs inside WSL.
+
+## macOS and Linux
+
+```sh
+curl -fsSL https://github.com/limaresearch/adlib/releases/latest/download/install.sh | sh
+```
+
+It installs to `~/.local/bin` without sudo. Set `ADLIB_INSTALL_DIR` to change that, or `ADLIB_VERSION=v0.1.0` to pin a version.
+
+With Homebrew (installs ffmpeg too):
+
+```sh
+brew install --cask limaresearch/tap/adlib
+```
+
+Debian/Ubuntu and Fedora packages (`adlib_linux_<arch>.deb` / `.rpm`) are attached to every release.
+
+## Windows
+
+From PowerShell:
+
+```powershell
+irm https://github.com/limaresearch/adlib/releases/latest/download/install.ps1 | iex
+```
+
+It checks for WSL and installs adlib inside it. Use adlib, Claude Code or Codex from the WSL terminal.
+
+## Manual download
+
+Every release has stable asset names, so these URLs always point to the latest version:
+
+| System | File |
+| --- | --- |
+| macOS Apple Silicon | `releases/latest/download/adlib_darwin_arm64.tar.gz` |
+| macOS Intel | `releases/latest/download/adlib_darwin_amd64.tar.gz` |
+| Linux x86-64 | `releases/latest/download/adlib_linux_amd64.tar.gz` |
+| Linux ARM64 | `releases/latest/download/adlib_linux_arm64.tar.gz` |
+| Checksums | `releases/latest/download/checksums.txt` |
+
+Prefix them with `https://github.com/limaresearch/adlib/`. Verify with `sha256sum -c checksums.txt --ignore-missing`.
+
+## After installing
+
+```sh
+adlib setup              # once per machine: license, provider keys, default models
+adlib init my-ad         # then open Claude Code or Codex in my-ad/ and ask for an ad
+```
+
+adlib needs `ffmpeg` (`brew install ffmpeg` or `sudo apt install ffmpeg`). macOS may block the unsigned binary the first time; the Homebrew cask clears that flag for you.
+
+## For agents
+
+If `adlib` is not installed, ask the user to run the install command above in their own terminal, then `adlib setup`. Never ask for keys in the chat. Inside a project, start with `adlib next --json`.

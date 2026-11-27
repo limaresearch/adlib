@@ -1,0 +1,33 @@
+# adlib
+
+Vertical video ads, guided by your coding agent.
+
+adlib is a CLI that Claude Code or Codex drives to take you from "I want an ad for my product" to a finished 9:16 video for TikTok, Reels and Shorts — without writing a single prompt. You bring facts and assets; your agent asks the questions, proposes three concepts to pick from, and adlib generates the storyboard, a test clip and the final clips with your own image and video provider key, then adds your brand on top by code.
+
+- **No prompting.** Proven ad formats do the creative work; you choose instead of create.
+- **Cheap before expensive.** Text, then stills, then one test clip, then the rest. Every paid step shows an estimate and waits for your OK.
+- **Your keys, your models.** Gemini API and Higgsfield today; pick image and video models separately with `adlib models` and `adlib use`.
+
+## Install
+
+```sh
+curl -fsSL https://github.com/limaresearch/adlib/releases/latest/download/install.sh | sh
+adlib setup
+```
+
+Homebrew: `brew install --cask limaresearch/tap/adlib`. Windows (WSL): see [install.md](install.md).
+
+## Use
+
+```sh
+adlib init my-ad && cd my-ad
+claude        # or codex — then say: "I want an ad for my app"
+```
+
+`adlib init` puts the agent instructions in the project: [`skills/adlib/SKILL.md`](skills/adlib/SKILL.md) for Claude Code and [`AGENTS.example.md`](AGENTS.example.md) for Codex.
+
+Early access. Product page: [adlib.limaresearch.com](https://adlib.limaresearch.com). API costs are paid by you, directly to your provider.
+
+---
+
+By [limaresearch](https://github.com/limaresearch) · made by [@azhtom](https://github.com/azhtom) / [@batd3v](https://x.com/batd3v). This repository holds releases and documentation; the source code is private.
