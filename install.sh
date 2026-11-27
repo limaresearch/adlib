@@ -71,4 +71,4 @@ case ":$PATH:" in
   *) say "Add it to your PATH:  export PATH=\"$INSTALL_DIR:\$PATH\"" ;;
 esac
 command -v ffmpeg >/dev/null 2>&1 || say "adlib needs ffmpeg for the montage: brew install ffmpeg  |  sudo apt install ffmpeg"
-say "Next: adlib setup"
+say "Next: adlib setup   ·   Docs: https://adlib.limaresearch.com/docs"

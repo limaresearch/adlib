@@ -26,8 +26,16 @@ adlib init my-ad && cd my-ad
 
 `adlib init` puts the agent instructions in the project: an agent skill ([`skills/adlib/SKILL.md`](skills/adlib/SKILL.md)) and an [`AGENTS.md`](AGENTS.example.md).
 
-Early access. Product page: [adlib.limaresearch.com](https://adlib.limaresearch.com). API costs are paid by you, directly to your provider.
+## Docs
+
+Full documentation: **[adlib.limaresearch.com/docs](https://adlib.limaresearch.com/docs)**.
+
+## License and pricing
+
+The binary and the free format are free to use. The format library and its updates come with a **license key: a one-time payment, updates included**. Buy it at **[adlib.limaresearch.com](https://adlib.limaresearch.com)**, then run `adlib activate <license-key>`.
+
+Image and video generation is paid by you, directly to your provider, with your own key. See [LICENSE.md](LICENSE.md).
 
 ---
 
-By [limaresearch](https://github.com/limaresearch) · made by [@azhtom](https://github.com/azhtom) / [@batd3v](https://x.com/batd3v). This repository holds releases and documentation; the source code is private.
+By [limaresearch](https://github.com/limaresearch) · made by [@azhtom](https://github.com/azhtom) / [@batd3v](https://x.com/batd3v). This repository holds the releases and documentation of adlib.

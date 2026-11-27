@@ -51,6 +51,10 @@ adlib init my-ad         # then open your coding agent in my-ad/ and ask for an 
 
 adlib needs `ffmpeg` (`brew install ffmpeg` or `sudo apt install ffmpeg`). macOS may block the unsigned binary the first time; the Homebrew cask clears that flag for you.
 
+## License and docs
+
+The binary and the free format are free. The format library and its updates need a license key — a one-time payment with updates included — from [adlib.limaresearch.com](https://adlib.limaresearch.com); activate it with `adlib activate <license-key>`. Full documentation: [adlib.limaresearch.com/docs](https://adlib.limaresearch.com/docs).
+
 ## For agents
 
 If `adlib` is not installed, ask the user to run the install command above in their own terminal, then `adlib setup`. Never ask for keys in the chat. Inside a project, start with `adlib next --json`.
