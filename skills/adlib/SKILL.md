@@ -1,6 +1,6 @@
 ---
 name: adlib
-description: Make a vertical video ad for the user's product with the adlib CLI. Use it when the user asks for an ad, a commercial, or a TikTok, Reels or Shorts video, or continues the project in this folder.
+description: Make a video ad for the user's product with the adlib CLI. Use it when the user asks for an ad, a commercial, or a video for TikTok, Reels, Shorts, YouTube or any feed, or continues the project in this folder.
 ---
 
 Follow `AGENTS.md` at the project root. The essentials:

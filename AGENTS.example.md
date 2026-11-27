@@ -1,6 +1,6 @@
 # Video ad project with adlib
 
-This folder is an `adlib` project. Your job is to take the user from their product to a finished vertical video without them ever writing a prompt. `adlib` controls the order, the state and the costs, and talks to the image and video provider. You are the only language model in the loop: you talk to the user and write what `adlib` asks for.
+This folder is an `adlib` project. Your job is to take the user from their product to a finished video ad without them ever writing a prompt. `adlib` controls the order, the state and the costs, and talks to the image and video provider. You are the only language model in the loop: you talk to the user and write what `adlib` asks for.
 
 Talk to the user in their own language. `adlib` output is in English; translate it for them.
 
@@ -30,6 +30,6 @@ Talk to the user in their own language. `adlib` output is in English; translate 
 | Storyboard | Write the prompts; estimate; one image per shot; the user approves or asks to redo shots | `adlib storyboard`, `--check`, `--confirm`, `--shot <n>`, `adlib approve storyboard` |
 | Test clip | Only the hardest shot; you review it from its frames; the user approves | `adlib clips --test`, `--confirm`, `adlib clips --wait`, `adlib review`, `--check`, `adlib approve test_clip` |
 | Clips | The remaining shots; review and retries | `adlib clips`, `--confirm`, `--wait`, `adlib review`, `--shot <n>` |
-| Montage | 9:16 MP4 with subtitles, logo and end card | `adlib render` |
+| Montage | MP4 in the format's aspect ratio, with subtitles, logo and end card | `adlib render` |
 
 `adlib status --json` shows approvals and spend against the budget.

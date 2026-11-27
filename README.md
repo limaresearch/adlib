@@ -1,8 +1,8 @@
 # adlib
 
-Vertical video ads, guided by your coding agent.
+Video ads, guided by your coding agent.
 
-adlib is a CLI that your coding agent drives to take you from "I want an ad for my product" to a finished 9:16 video for TikTok, Reels and Shorts — without writing a single prompt. You bring facts and assets; your agent asks the questions, proposes three concepts to pick from, and adlib generates the storyboard, a test clip and the final clips with your own image and video provider key, then adds your brand on top by code.
+adlib is a CLI that your coding agent drives to take you from "I want an ad for my product" to a finished video ad — vertical for TikTok, Reels and Shorts, horizontal for YouTube, square for feeds, as the format defines — without writing a single prompt. You bring facts and assets; your agent asks the questions, proposes three concepts to pick from, and adlib generates the storyboard, a test clip and the final clips with your own image and video provider key, then adds your brand on top by code.
 
 - **No prompting.** Proven ad formats do the creative work; you choose instead of create.
 - **Cheap before expensive.** Text, then stills, then one test clip, then the rest. Every paid step shows an estimate and waits for your OK.
