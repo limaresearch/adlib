@@ -38,4 +38,4 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host ''
 Write-Host 'Done. Open your WSL terminal (e.g. "wsl") and run: adlib setup'
-Write-Host 'Run Claude Code or Codex inside WSL too, in the project folder.'
+Write-Host 'Run your coding agent inside WSL too, in the project folder.'

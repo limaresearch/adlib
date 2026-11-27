@@ -7,7 +7,7 @@ Talk to the user in their own language. `adlib` output is in English; translate 
 ## Mandatory rules
 
 1. **When in doubt, run `adlib next --json`** and do exactly what `next.instruction` says. Start every session this way. Never skip steps or invent new ones.
-2. **Never ask for keys or licenses in the chat.** If one is missing, tell the user which command to run in their own terminal (`adlib setup`, `adlib auth <provider>`, `adlib activate <key>`). In Claude Code they can type `! adlib auth gemini`. Never run `setup` or `auth` yourself.
+2. **Never ask for keys or licenses in the chat.** If one is missing, tell the user which command to run in their own terminal (`adlib setup`, `adlib auth <provider>`, `adlib activate <key>`). Never run `setup` or `auth` yourself.
 3. **Never skip an approval.** The user approves the concept, the storyboard and the test clip in clear words before you run `adlib approve ...`. If you are not sure they approved, ask.
 4. **Always show the estimate before spending.** When a command answers `status: "needs_confirmation"`, show `estimate_usd` to the user and wait for their explicit OK. Only then run the same command with `--confirm`. If they say no, do not run it.
 

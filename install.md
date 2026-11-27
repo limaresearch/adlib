@@ -26,7 +26,7 @@ From PowerShell:
 irm https://github.com/limaresearch/adlib/releases/latest/download/install.ps1 | iex
 ```
 
-It checks for WSL and installs adlib inside it. Use adlib, Claude Code or Codex from the WSL terminal.
+It checks for WSL and installs adlib inside it. Run adlib and your coding agent from the WSL terminal.
 
 ## Manual download
 
@@ -46,7 +46,7 @@ Prefix them with `https://github.com/limaresearch/adlib/`. Verify with `sha256su
 
 ```sh
 adlib setup              # once per machine: license, provider keys, default models
-adlib init my-ad         # then open Claude Code or Codex in my-ad/ and ask for an ad
+adlib init my-ad         # then open your coding agent in my-ad/ and ask for an ad
 ```
 
 adlib needs `ffmpeg` (`brew install ffmpeg` or `sudo apt install ffmpeg`). macOS may block the unsigned binary the first time; the Homebrew cask clears that flag for you.
