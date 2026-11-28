@@ -10,7 +10,7 @@ adlib is a CLI that your coding agent drives to take you from "I want an ad for 
 - **Real footage of your site.** `adlib capture <url>` takes real screenshots and a smooth scroll clip of your page: exact UI, zero generation cost.
 - **Voice and music.** Generated voice-over and music, your own recordings and tracks, or just the sound the video model made, mixed and leveled for social platforms.
 - **Your look.** Social captions with the hook on screen, a clean video with no text at all, or classic subtitles, with cuts or transitions.
-- **Your keys, your models.** Gemini API, Higgsfield and ElevenLabs today; pick image, video, voice and music models separately with `adlib models` and `adlib use`.
+- **Your keys, your models.** Gemini API, Higgsfield, fal.ai (Wan, Kling, Seedance, MiniMax, Nano Banana) and ElevenLabs today; pick image, video, voice and music models separately with `adlib models` and `adlib use`.
 
 ## Install
 

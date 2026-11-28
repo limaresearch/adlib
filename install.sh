@@ -126,7 +126,7 @@ guide() {
   fi
   say "- Now tell the user, in their language:"
   say "    1. Open your own terminal (not this chat) and run:  adlib setup"
-  say "       It asks for your adlib license key and your provider keys (Google Gemini, Higgsfield or"
+  say "       It asks for your adlib license key and your provider keys (Google Gemini, Higgsfield, fal.ai or"
   say "       ElevenLabs) and shows where to get each one. Never paste keys into the chat."
   say "    2. No license key yet? Buy it once at https://adlib.limaresearch.com and it arrives by email."
   say "    3. When setup is done, come back and ask: \"Make me an ad for my product\"."

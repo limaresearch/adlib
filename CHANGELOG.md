@@ -2,6 +2,16 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.1.2 (2026-11-28)
+
+### Providers and models
+- New provider: fal.ai. Add your key with `adlib auth fal`; `adlib doctor` shows your fal balance when the key can read billing.
+- New video models on fal: Wan 3.0 Prime, Kling 3.0 Pro, Seedance 2.0 Fast and MiniMax H3. New image model: Nano Banana 2 (it switches to its edit endpoint when reference images are attached).
+- Add any model of a supported provider yourself in `~/.config/adlib/models.json`, without updating adlib: `inputs` maps the model's field names, `duration_as` how it takes the length, `edit_endpoint` its reference-image variant. See the models docs.
+
+### Creative
+- Hook library: concepts and ideas now get 8 hook types (open loop, trusted messenger, call-out, switch, regret, real number, happy accident, trend format) with patterns and rules. Each concept uses a different one, filled with the brief's facts.
+
 ## v0.1.1 (2026-11-28)
 
 ### Fixes
