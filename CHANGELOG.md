@@ -2,6 +2,24 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.4.0 (2026-11-28)
+
+### Free mode
+- With an active license and no provider keys, adlib makes a complete video: programmed shots (motion graphics, layer scenes, real screens) and your own footage (site captures, screen recordings, product photos). Nothing is spent.
+- With a free Hugging Face token (`adlib auth huggingface-space`), free mode also makes generated shots in preview quality, through a Hugging Face Space on ZeroGPU, within your account's daily GPU quota. `adlib doctor --online` shows the quota left.
+- `adlib setup` now offers two ways to start: free, with no keys, or connecting your provider.
+- In free mode `adlib plan` prefers your footage and programmed shots, and offers generated shots only with a token and quota left, marked as preview quality.
+- When the free quota runs out on autopilot, adlib never switches to a paid provider: shots that can be programmed become programmed, otherwise the agent stops and tells you.
+- New format `launch-video`: a 19-second launch video from your website and screen recordings, complete in free mode.
+- `adlib docs free` explains it all.
+
+### Fixes
+- Higgsfield: Seedance and Kling no longer generate audio that adlib then discards (they did by default, and it was paid). Seedance asks for 720p explicitly.
+- Higgsfield: estimates now come from the provider for Seedance and Kling. They answer with a rate card in text, which adlib now reads, and the estimate carries the start image the API requires. The catalog has the real rates as a fallback (Seedance 720p US$0.1735/s, Kling 3.0 Standard US$0.0714/s, Kling 3.0 Pro US$0.0962/s, Kling 2.6 Pro US$0.0666/s, Hailuo 2.3 about US$0.047/s); before, Seedance was estimated at less than half of what it costs.
+- The run log and each answer show the net cost of a command: a failed attempt the provider refunds costs nothing.
+- Your "no voice" wins over a format that expects a voice-over (with a notice).
+- Editing your own clip in `brand/footage/` makes its shot be cut again.
+
 ## v0.3.0 (2026-11-28)
 
 ### Layer scenes for product ads
