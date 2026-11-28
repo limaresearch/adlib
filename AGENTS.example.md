@@ -21,6 +21,8 @@ Talk to the user in their own language. `adlib` output is in English; translate 
 - **Reference ads.** If the user shares an ad they like (a TikTok, YouTube or Reels link, or a video file), run `adlib reference add <link-or-path>` before the concepts; add `--mode clone` only if they want to copy its structure shot by shot. Then analyze it as `data.task` says, ask the user the questions it raises, and never copy its brands, people, footage, exact lines or music.
 - **Websites and apps.** If the product is a website or web app (or the user asks for a presentation of their page), run `adlib capture <url>`: it saves real screenshots as product references and scroll footage that shots can use instead of being generated — exact and free.
 - **Soundtrack.** Before the montage, ask the user how the ad should sound: voice-over (generated, their own recording, or none) and music (generated, their own track they may use commercially, or none); record it with `adlib audio --voice … --music …`. Their own files go in `audio/voiceover.<ext>` (whole ad) or `audio/voice/NN.<ext>` (per shot) and `audio/music.<ext>`, and always win. With neither, the ad keeps the sound the video model made. Generated voice and music go through `adlib voice` / `adlib music` (task, check, estimate, confirm); let the user listen before the montage.
+- **Finish.** Before the montage, offer the looks adlib lists (`adlib style`): captions (social-native chunks, hook on screen, offer end card), clean (pure video, no text), classic (full-line subtitles); any part can be changed (captions none/line/chunks/words, hook, end card, logo, transition cut/fade/slide/zoom). Record the user's pick with `adlib style --preset … [overrides]`.
+- **Prompting.** Every prompt task carries `inputs.prompting`: how the selected model reads prompts. Follow it — the models generate exactly what your prompts say.
 - **Models.** Image (storyboard) and video (clips) models are chosen separately, as `<provider>/<model>`. If the user asks for another model, a different provider or "the cheapest", run `adlib models --json`, show them the compatible options with their cost per ad, and record their pick with `adlib use <provider>/<model>` (add `--project` to change only this project). Never edit configuration files by hand. If a model is not verified for the format, tell the user.
 - **Errors.** When `status` is `"error"`, explain `error.message` in plain words and follow `next.instruction`.
 
@@ -34,6 +36,7 @@ Talk to the user in their own language. `adlib` output is in English; translate 
 | Test clip | Only the hardest shot; you review it from its frames; the user approves | `adlib clips --test`, `--confirm`, `adlib clips --wait`, `adlib review`, `--check`, `adlib approve test_clip` |
 | Clips | The remaining shots; review and retries | `adlib clips`, `--confirm`, `--wait`, `adlib review`, `--shot <n>` |
 | Soundtrack | Ask the user; generate or collect voice-over and music | `adlib audio`, `adlib voice`, `adlib music` |
-| Montage | MP4 in the format's aspect ratio, with subtitles, logo, end card and mixed audio | `adlib render` |
+| Finish | The user picks the look | `adlib style` |
+| Montage | MP4 in the format's aspect ratio, with the chosen look and mixed audio | `adlib render` |
 
 `adlib status --json` shows approvals and spend against the budget.

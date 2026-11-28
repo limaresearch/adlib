@@ -112,7 +112,8 @@ main() {
     *) say "Add it to your PATH:  export PATH=\"$INSTALL_DIR:\$PATH\"" ;;
   esac
   command -v ffmpeg >/dev/null 2>&1 || say "adlib needs ffmpeg for the montage: brew install ffmpeg  |  sudo apt install ffmpeg"
-  say "Next: adlib setup   ·   Docs: https://adlib.limaresearch.com/docs"
+  say "Next: adlib setup   (license, provider keys, default models and your coding agent)"
+  say "Docs: https://adlib.limaresearch.com/docs"
 }
 
 # ADLIB_INSTALL_LIB=1 only loads the functions (used by tests).

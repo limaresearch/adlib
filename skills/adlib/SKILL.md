@@ -13,4 +13,6 @@ Follow `AGENTS.md` at the project root. The essentials:
 6. If the user wants another model or "the cheapest", use `adlib models --json` and `adlib use <provider>/<model>` (`--project` for this project only); never edit configuration files by hand.
 7. A reference ad (link or file) goes in with `adlib reference add`; a website goes in with `adlib capture <url>` for real screenshots and free scroll footage.
 8. Before the montage, ask the user about voice-over and music (generated, their own files, or none) and record it with `adlib audio`.
-9. Ask only for facts, never taste. Present options as they are and let the user choose. Talk to the user in their language.
+9. Before the montage, offer the looks from `adlib style` (captions, clean, classic, or custom settings) and record the user's pick.
+10. Follow `inputs.prompting` in every prompt task: it says how the chosen model reads prompts.
+11. Ask only for facts, never taste. Present options as they are and let the user choose. Talk to the user in their language.
