@@ -1,0 +1,74 @@
+# Changelog
+
+Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
+
+## v0.1.0 (2026-11-28)
+
+### Formats
+- Formats for every platform: `tiktok-launch` (TikTok, 9:16), `reels-ad` (Instagram Reels, 9:16), `instagram-feed` (Instagram and Facebook feed, 4:5), `youtube-shorts` (9:16), `youtube-ad` (YouTube in-stream, 16:9) and `promo-video` (general product video, 16:9).
+- Your coding agent picks the format by where the ad will run.
+- `ugc-video`: an AI creator talks to camera with their own lip-synced voice (needs a video model with native audio), with honest-claim rules and the AI label reminder.
+- `stopmotion-ad`: tabletop stop-motion; the montage holds frames at 12 fps for real stop-motion motion.
+- `short-story`: a narrated, illustrated story with no product needed; paste the story and pick an art style.
+- Art styles for any format with `adlib art`: photoreal, cinematic, 3D animation, anime, storybook, watercolor, oil painting, comic, pencil sketch, flat motion graphics, pixel art, woodblock, retro VHS, product stop-motion, claymation, paper cut-out and felt.
+- Any length from 5 seconds to 3 minutes: `adlib init <name> --seconds 120` or `adlib length 120`. Long ads are split into more clips and joined in the montage.
+
+### Making ads
+- Two ways to work. Assist: you pick the concept, approve the storyboard and the test clip, OK every spend, and can ask for 2 to 4 images per shot to choose from (`adlib storyboard --variants 2`, `--pick`). Autopilot (`adlib mode auto`): one OK for the total cost, then your agent picks, generates, reviews, retries failed shots and finishes the ad, never spending over the cap.
+- Clip reviews use one contact sheet per shot (the still and 3 frames side by side).
+- Reference ads: give a TikTok, YouTube or Reels link or a file, and adlib adapts its hook and pacing or clones its structure shot by shot.
+- `adlib capture <url>` reads the product's website (name, description, texts, prices, `llms.txt`, social links, structured data, logo, colors and Google Font) so your agent drafts the brief from it, and takes real screenshots and scroll footage used as product references and as free shots.
+- `adlib font "<family>"`: any Google Font for captions and on-screen text.
+- Voice-over and music: generated, your own recordings and tracks, or the video model's own sound.
+- Looks: social captions, a clean video with no text, or classic subtitles, with cuts or transitions.
+- Every model comes with its prompting guide, so your agent writes prompts the way each model expects.
+
+### Sound effects
+- `adlib sfx`: your agent places sound effects on the timeline: whooshes on cuts, pops as words and items appear, typing on prompt bars, ticks on counters, a hit on the reveal, a ding on the offer. A free built-in library of 10 effects; custom effects (a can opening, a car door) are generated with ElevenLabs Sound Effects using your key, with an estimate first.
+
+### Budget
+- A spend cap across all your projects: `adlib budget --global 50 --period month` (or day, week). Every spend checks both the project cap and the global cap, on autopilot too, and autopilot will not start if the ad does not fit.
+
+### Formats in beta
+- Every format ships in beta: it works end to end, and is marked validated once it has produced publishable ads on a model pair. Validated formats arrive with `adlib update`.
+
+### Creative direction for every video
+- After the concept, your agent writes the creative direction of the video (`adlib direction`): the big idea, tone, visual language, palette, typography, motion, camera, sound and the rules of this video. Prompts, motion scenes and sound effects follow it, and the final check judges the video against it. Nothing is added just because a tool can make it.
+
+### More ideas
+- 17 new formats: unboxing, before-after, flash-sale (with a live countdown), product-catalog (4:5), app-walkthrough, release-notes, case-study (B2B), restaurant, real-estate, event-promo, tutorial, edu-explainer, podcast-clip, recruiting, christmas, black-friday and mothers-day. 29 in total.
+- `adlib ideas`: after the facts, your agent proposes 6 really different videos for your product (format, angle, style pack and art style, with the hook and why) and applies the one you pick.
+- Formats of your own: `adlib formats copy` to start from one, `adlib formats from-reference` to turn a video you like into a reusable format, `adlib formats check` to validate. They live in ~/.config/adlib/formats/.
+- New motion template `countdown`: a live clock ticking down to the end of an offer or an event.
+- `adlib cutout <photo>`: removes a plain background locally and for free; the new motion template `product` floats the cut-out product over the brand's moving colors with bubbles, sparkles or particles.
+- Motion graphics are open: when no template fits, your agent writes its own HTML/CSS scene (template `html`) and adlib renders it frame by frame, with your brand colors, fonts and files. Motion-only formats also accept your own clips from brand/footage/.
+
+### Voice-over everywhere
+- Every format allows a voice-over: generated, your own recording, or none. UGC works with any video model: with a model that speaks, the creator talks with lip sync; with a silent one, a natural voice-over tells the story while the creator uses and shows the product.
+- adlib knows which video models make their own sound and which clips carry it, so your agent never ends up with a mute ad or two voices at once.
+- The end card no longer greys the whole frame: a soft band sits behind the text and the product keeps its colors.
+
+### Creative direction
+- Style packs (`adlib pack`): kinetic-type, clean-3d, bold-social, editorial and neon. Each sets the typeface (from Google Fonts), type scale, easing, speed, background sequence, transitions and sound palette, and guides your agent's shot plan.
+- Your agent writes a short creative strategy before the concepts, and each of the 3 concepts uses a different angle from a library of 16 (demo-first, before-after, mini-story, old-vs-new, how-to, sensory, humor…). adlib remembers the angles of your latest ads so they do not repeat.
+
+### Motion graphics
+- Any shot can be motion graphics rendered by code (headless Chrome, frame by frame): kinetic titles (slide, word pop, typing, a dashed chip), rotating words, a prompt bar that types, animated stats, benefit lists, real screens of your site or app in a phone or browser frame with zoom and highlight, a logo reveal and an offer card. Exact text and numbers, your brand colors and font, no generation cost.
+- Mix motion graphics with generated shots and real footage in the same video; on autopilot your agent picks the medium of each shot.
+- New formats: `motion-explainer` (16:9) and `motion-social` (9:16), all motion graphics; `product-3d`, a premium 3D product launch mixing generated 3D shots and motion type.
+- New art style `3d-product`.
+
+### Publishable
+- The same person stays identical across shots: each shot can use an earlier shot's image as a reference.
+- `adlib concepts --check` rejects numbers and hype claims that are not in your brief or on your site.
+- `adlib qa`: the final check before publishing. It measures size, length, sound, loudness, black and frozen segments, and your agent reviews a contact sheet of the finished ad against a publishing checklist; failed shots are redone (autopilot does it on its own).
+
+### Models and providers
+- Google Gemini (images, video, voice, music), Higgsfield (images and video) and ElevenLabs (voice and music) with your own keys.
+- `adlib models` and `adlib use` choose image, video, voice and music models separately, with the cost per ad.
+
+### Setup
+- The installer explains everything to the coding agent that runs it and installs adlib's instructions for Claude Code and Codex.
+- `adlib setup` shows where to get each key; `adlib doctor` checks everything.
+- License: `adlib activate`, `adlib license`, `adlib deactivate`. One-time payment, no expiry.
+- Every command shows the adlib version and, once a day, whether a newer one exists. `adlib update` installs it (checksum-verified), shows what changed and refreshes your agent's instructions.

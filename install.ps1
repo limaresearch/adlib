@@ -37,5 +37,5 @@ wsl.exe -e sh -c "curl -fsSL '$url' | ADLIB_VERSION='$version' sh"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host ''
-Write-Host 'Done. Open your WSL terminal (e.g. "wsl") and run: adlib setup'
-Write-Host 'Run your coding agent inside WSL too, in the project folder.'
+Write-Host 'adlib lives inside WSL: open your WSL terminal (e.g. "wsl"), run adlib setup there, and run your coding agent inside WSL too.'
+Write-Host 'Help: support@limaresearch.com'

@@ -2,6 +2,16 @@
 
 adlib is a single binary for macOS and Linux. On Windows it runs inside WSL.
 
+## From Claude Code or Codex
+
+Paste this into Claude Code or Codex:
+
+```text
+Install adlib: run curl -fsSL https://github.com/limaresearch/adlib/releases/latest/download/install.sh | sh and follow what it prints.
+```
+
+The installer prints a guide for the agent: it installs adlib's instructions for Claude Code (`~/.claude/skills/adlib/SKILL.md`) and Codex (`~/.codex/AGENTS.md`), checks ffmpeg and your PATH, and tells you to run `adlib setup` in your own terminal. Keys are typed there, never in the chat.
+
 ## macOS and Linux
 
 ```sh
@@ -30,6 +40,14 @@ irm https://github.com/limaresearch/adlib/releases/latest/download/install.ps1 |
 
 It checks for WSL and installs adlib inside it. Run adlib and your coding agent from the WSL terminal.
 
+## Updating
+
+```sh
+adlib update
+```
+
+It installs the latest release over the current binary (checksum-verified), shows what changed and refreshes your coding agent's instructions. With Homebrew use `brew upgrade --cask adlib`. Every command mentions a new version at most once a day; set `ADLIB_NO_UPDATE_CHECK=1` to turn that off.
+
 ## Manual download
 
 Every release has stable asset names, so these URLs always point to the latest version:
@@ -55,7 +73,7 @@ adlib needs `ffmpeg` (`brew install ffmpeg` or `sudo apt install ffmpeg`). macOS
 
 ## License and docs
 
-The binary and the free format are free. The format library and its updates need a license key — a one-time payment with updates included — from [adlib.limaresearch.com](https://adlib.limaresearch.com); activate it with `adlib activate <license-key>`. Full documentation: [adlib.limaresearch.com/docs](https://adlib.limaresearch.com/docs).
+adlib needs a license key to make ads (a one-time payment, updates included) from [adlib.limaresearch.com](https://adlib.limaresearch.com); activate it with `adlib activate <license-key>`. Full documentation: [adlib.limaresearch.com/docs](https://adlib.limaresearch.com/docs).
 
 ## For agents
 
