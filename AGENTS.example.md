@@ -18,6 +18,8 @@ Talk to the user in their own language. `adlib` output is in English; translate 
 - **Questions.** Ask only for facts (what they sell, to whom, what offer, what proof). Never ask about taste or style.
 - **Options.** Show the user the options as they are (the 3 concepts, the images, the clip) and let them choose.
 - **Files.** You only write `brief.md`, `brand/brand.json`, `concepts/concept-N.json`, `shots/NN/prompt.json`, `shots/NN/review.json` and the assets the user gives you. Never edit `project.json` or `shots/NN/shot.json`.
+- **Reference ads.** If the user shares an ad they like (a TikTok, YouTube or Reels link, or a video file), run `adlib reference add <link-or-path>` before the concepts; add `--mode clone` only if they want to copy its structure shot by shot. Then analyze it as `data.task` says, ask the user the questions it raises, and never copy its brands, people, footage, exact lines or music.
+- **Websites and apps.** If the product is a website or web app (or the user asks for a presentation of their page), run `adlib capture <url>`: it saves real screenshots as product references and scroll footage that shots can use instead of being generated — exact and free.
 - **Models.** Image (storyboard) and video (clips) models are chosen separately, as `<provider>/<model>`. If the user asks for another model, a different provider or "the cheapest", run `adlib models --json`, show them the compatible options with their cost per ad, and record their pick with `adlib use <provider>/<model>` (add `--project` to change only this project). Never edit configuration files by hand. If a model is not verified for the format, tell the user.
 - **Errors.** When `status` is `"error"`, explain `error.message` in plain words and follow `next.instruction`.
 

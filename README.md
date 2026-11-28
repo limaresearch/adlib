@@ -6,6 +6,8 @@ adlib is a CLI that your coding agent drives to take you from "I want an ad for 
 
 - **No prompting.** Proven ad formats do the creative work; you choose instead of create.
 - **Cheap before expensive.** Text, then stills, then one test clip, then the rest. Every paid step shows an estimate and waits for your OK.
+- **Start from an ad you like.** Give it a TikTok, YouTube or Reels link (or a video file) and adlib breaks it down so your agent adapts its hook and pacing — or clones its structure shot by shot — without copying its brand, people or music.
+- **Real footage of your site.** `adlib capture <url>` takes real screenshots and a smooth scroll clip of your page: exact UI, zero generation cost.
 - **Your keys, your models.** Gemini API and Higgsfield today; pick image and video models separately with `adlib models` and `adlib use`.
 
 ## Install
