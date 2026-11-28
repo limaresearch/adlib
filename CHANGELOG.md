@@ -2,6 +2,11 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.4.1 (2026-11-28)
+
+- `adlib length --shot <n> <seconds>`: change the length of one shot at any time, for example a longer close, without changing the rest of the ad. A clip that already covers it is only cut again; programmed and footage shots are rendered again for free; a generated clip that is too short needs a new one, and adlib asks before paying for it.
+- Free mode: generated shots are offered only while the free Hugging Face Space answers, so free mode works the same before the Space is deployed.
+
 ## v0.4.0 (2026-11-28)
 
 ### Free mode
