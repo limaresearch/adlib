@@ -2,6 +2,28 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.2.0 (2026-11-28)
+
+### For coding agents
+- `adlib docs [topic]`: the manual is built into adlib (flow, creative, plan, autopilot, errors, output, models, tools, commands), generated from the same source as each command's help.
+- `adlib commands --json`: every command with its flags, types and defaults, whether it spends money or needs confirmation, the exit codes and the JSON schema of the output.
+- Every error has a stable code and says whether the agent can fix it, the exact command that fixes it (`recover`) and the command to resume. Exit codes say what to do: 0 ok, 1 fix and retry, 2 wrong command, 3 a spend waits for an OK, 4 the user must act, 5 the cap is reached, 6 the provider has no credit.
+- `next.await` tells the agent when to stop and ask the user, and when the ad is done. Every answer carries `schema_version`.
+- `adlib log`: every step of a project with its result, cost and, with `--why`, the reason for each decision.
+- The skill and AGENTS.md are short: `adlib next` and `adlib docs` are the reference.
+
+### Autopilot you can trust
+- The autopilot policy is enforced by adlib, not only written down: within the accepted cap the agent picks and retries; it can never switch to a more expensive model, pay for attempts beyond the retry limit, raise the cap without your confirmation or install software.
+
+### Production plan
+- Every shot of every format now has a type (product close-up, kinetic text, app UI, person to camera...). A routing table says how each type is best made (generated, programmed by code or your own footage), the alternatives and why.
+- `adlib plan` shows, per shot, the method, the model or tool, the reason, the cost and what is missing, and fits the plan to your budget. You approve it (`adlib approve plan`) and can change any shot (`adlib plan --shot <n> --method <method>`).
+- Every model in the catalog says when to use it and when not to.
+
+### Tools
+- Tool sheets: the built-in motion graphics engine and the Real-ESRGAN upscaler, plus any engine or postprocess tool you describe in `~/.config/adlib/tools/` without updating adlib.
+- `adlib engine --shot <n>` makes a shot with an external engine and checks its output; `adlib post --tool <id>` improves finished clips and keeps the originals; `adlib tools install <id>` shows what installing would mean and never installs anything.
+
 ## v0.1.2 (2026-11-28)
 
 ### Providers and models
