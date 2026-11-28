@@ -2,6 +2,14 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.1.1 (2026-11-28)
+
+### Fixes
+- Autopilot: when the spending cap is below the estimate, the agent now warns the user that the ad would stop unfinished and offers to raise the cap, shorten the ad or pick cheaper models.
+- Higgsfield: when the account runs out of credit, adlib says so, records no charge and tells the agent to stop and ask the user to top up instead of retrying.
+- Catalog: the Higgsfield Marketing Studio image price is now US$0.25 per image, as the provider quotes it, so offline estimates match.
+- License: a key from a test purchase is no longer reported as "revoked or refunded"; adlib explains it does not work with this version and how to activate a real key.
+
 ## v0.1.0 (2026-11-28)
 
 ### Formats
