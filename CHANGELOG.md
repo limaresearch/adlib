@@ -2,6 +2,20 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.3.0 (2026-11-28)
+
+### Layer scenes for product ads
+- New motion template `layers`: a product scene built from layers with keyframes on a design plane 1080 units wide. The cut-out product and its parts, screenshots in a phone or browser, text, shapes and drawn lines, each moving with a stated purpose. Exact, free and fully directed.
+- Scenes are checked before rendering: missing files, text too small to read, layers never on screen and more than 2.5 s with nothing moving are refused.
+- `adlib plan` offers layer scenes for product heroes, close-ups, app screens, feature lists and scenes.
+- Keys can name a sound of the library; the sound effects task uses them, so effects land on the motion.
+- `adlib cutout` records where each cut-out came from in `brand/assets/provenance.json`.
+
+### Preview, cache and timing
+- `adlib preview`: the first programmed shots at half size with a contact sheet, for free. `adlib approve preview` keeps the user's OK while those shots do not change.
+- Motion renders are cached per shot and redone only when the scene, its files, the brand look or the engine change.
+- The montage warns when a shot's voice line is longer than the shot: pictures fit the speech, the voice is never sped up.
+
 ## v0.2.0 (2026-11-28)
 
 ### For coding agents
