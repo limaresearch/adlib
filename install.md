@@ -10,7 +10,9 @@ curl -fsSL https://github.com/limaresearch/adlib/releases/latest/download/instal
 
 It installs to `~/.local/bin` without sudo. Set `ADLIB_INSTALL_DIR` to change that, or `ADLIB_VERSION=v0.1.0` to pin a version.
 
-With Homebrew (installs ffmpeg too):
+If `yt-dlp` is missing, the installer also adds the official [yt-dlp](https://github.com/yt-dlp/yt-dlp) binary (checksum-verified) so adlib can take reference ads from TikTok, YouTube or Reels links. Skip it with `ADLIB_NO_YTDLP=1`; reference videos can always be given as files. Keep it current with `yt-dlp -U`, since platforms change often.
+
+With Homebrew (installs ffmpeg and yt-dlp too):
 
 ```sh
 brew install --cask limaresearch/tap/adlib
