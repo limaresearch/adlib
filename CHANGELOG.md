@@ -2,6 +2,10 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.5.1 (2026-11-29)
+
+- `adlib variants --render` only makes the files whose texts, voice, size or clips changed; running it again with nothing changed takes about a second instead of rendering every file.
+
 ## v0.5.0 (2026-11-28)
 
 ### A/B variants
