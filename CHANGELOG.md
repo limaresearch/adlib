@@ -2,6 +2,17 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.5.2 (2026-11-29)
+
+### Fixes from a QA run
+- Website captures take the page one screen at a time: the fixed header stays at the top instead of covering the headline, full-height sections keep their size, and the page no longer ends in a black band. The answer now says what took the screenshots (`backend`) and warns when it had to fall back to plain screenshots.
+- `adlib init --budget 0` makes a free project instead of a US$25 cap, `adlib init --free` does the same with a cap, and `adlib budget --set 0` is accepted (it blocks every spend).
+- Budget errors show enough decimals that the two amounts never read the same ("US$0.0101 exceeds US$0.0100").
+- Motion graphics: an html scene that paints its own background keeps it under any style pack; a brand background color in `brand.json` wins over the pack's dark and light backgrounds; a dark logo goes on a light frame (or a light plate) instead of a dark one.
+- `adlib plan` says why no shot is generated (for example, the free Space is down) instead of quietly using other methods; `adlib doctor --online` checks that the free Space answers, not only the token.
+- Gemini image and video models are marked "needs a paid plan" in `adlib models`, `adlib use` and `adlib doctor`, before any spend fails.
+- Autopilot picks the `clean` finish when every shot is programmed, and stills or clips made locally are no longer called "real footage".
+
 ## v0.5.1 (2026-11-29)
 
 - `adlib variants --render` only makes the files whose texts, voice, size or clips changed; running it again with nothing changed takes about a second instead of rendering every file.
