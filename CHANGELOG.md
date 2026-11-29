@@ -2,6 +2,26 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.5.0 (2026-11-28)
+
+### A/B variants
+- `adlib variants`: from a finished ad, your agent writes up to 10 variants for paid tests, each changing one thing: a new hook (on-screen text and, optionally, the first spoken line) or a new end card (offer and call to action). adlib checks that every variant really changes one thing and stays within the brief.
+- Other sizes of every variant and of the original: 4:5, 1:1, 9:16 or 16:9, as center crops with text scaled to the new frame (a crop that would lose most of the picture is refused).
+- Rendering is free. Only a new first line read by a generated voice costs money (a few cents, asked first); your own recording is never replaced.
+- Files land in `out/variants/`, with a hook frame and an end frame of each to check, and `variants.csv` (file, variant, what it tests, size, texts, hypothesis) for your ad manager.
+
+### Formats
+- Four new formats for paid social: `problem-solution` (problem, agitate, solve), `old-vs-new` (the old way against the product, never naming another brand), `three-reasons` (a listicle) and `day-in-the-life`.
+- Every format now says what it is for (`goal`), where it runs (`platforms`) and what it fits best (`best_for`). `adlib formats --goal conversion --platform tiktok` picks by intent.
+
+### Free mode for one project
+- `adlib free on` makes one project at no provider cost even when provider keys are registered; `adlib free off` undoes it. Before, free mode only started with no keys or from `adlib setup`, and a paid default model could still be picked.
+
+### Fixes
+- Website captures scroll through the page before the screenshot, so sections that appear on scroll are no longer blank, and cookie banners are closed or hidden.
+- Website captures ask for the ad's language (from the brief, or `--lang es`), for sites that follow the browser's language.
+- Editing a programmed shot's scene file (`motion/NN.html` or a layer scene) makes the shot be made again; before, the old clip stayed in the ad.
+
 ## v0.4.1 (2026-11-28)
 
 - `adlib length --shot <n> <seconds>`: change the length of one shot at any time, for example a longer close, without changing the rest of the ad. A clip that already covers it is only cut again; programmed and footage shots are rendered again for free; a generated clip that is too short needs a new one, and adlib asks before paying for it.
