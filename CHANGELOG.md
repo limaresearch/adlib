@@ -2,6 +2,28 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.6.1 (2026-12-01)
+
+### More image and video models
+- New video models on keys you may already have: Veo 3.1 Fast, Kling 4.0, Wan 3.0 and PixVerse v6 on fal; Seedance 2.5 and Wan 3.0 on Higgsfield. Prices are from each provider's model page, audio off.
+- New provider: Runway (`adlib auth runway`). Gen-4.5, Veo 3.1 Fast and Kling 4.0 for clips, Gen-4 Image for stills with up to 3 references. One prepaid key; `adlib doctor --online` shows the credit balance.
+- New provider: MiniMax (`adlib auth minimax`), straight from the maker of Hailuo: MiniMax H3 and H3 Lite clips of 4 to 15 seconds, silent, framed by the start image.
+- New provider: Black Forest Labs (`adlib auth bfl`): FLUX 3 Image and FLUX 3 Image Klein stills with up to 10 reference images in every aspect ratio, 4:5 included. Failed and blocked images are not charged; `adlib doctor --online` shows the credit balance.
+
+### Voice-over in any language and accent
+- The voice-over language is chosen apart from the brief: `adlib voice --lang es-PE` gives an English ad a Peruvian Spanish voice (also `es-MX`, `es-AR`, `es-ES`, `en-GB`, `pt-BR`...), and `--accent` names an accent the locale does not (rioplatense). It is kept in the project; `--lang auto` follows the brief again.
+- Voices are listed for that language and accent first: the ElevenLabs shared Voice Library is searched by locale and accent (a library voice is added to your account the first time it is used), and Gemini's Extended Voice Library by language and region. The locale is sent to the models that take one (ElevenLabs v3 and later, Inworld, Cartesia, Speechify).
+- When the voice speaks another language than the on-screen text, adlib says so, and the voice task asks for the lines translated from the approved script.
+
+### New voice providers
+- Inworld (TTS-2 and TTS-2 Flash): the locale sets the accent of any voice, with 21 Spanish varieties, from US$0.015 per 1,000 characters.
+- Cartesia (Sonic 3.6), Azure AI Speech (neural voices, 22 Spanish locales; the credential is `<region>:<key>`) and Speechify (Simba 3.5).
+- MiniMax Speech 2.8 HD through fal, with your fal key.
+- Each is registered with `adlib auth <provider>` and checked at no cost.
+
+### Voice lines that run long
+- A voice line longer than its shot is sped up a little (at most x1.2) and, if still longer, now cut with a short fade at the end of the shot instead of running over the next line. `adlib voice --confirm` and `adlib render` say what happened to each line (shot, line and shot length, speed-up, seconds cut).
+
 ## v0.6.0 (2026-12-01)
 
 ### Longer generated shots
