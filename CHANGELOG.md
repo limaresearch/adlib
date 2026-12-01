@@ -2,6 +2,12 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.6.2 (2026-12-01)
+
+### Start from your terminal
+- `adlib start "a TikTok ad for https://myapp.com"` opens Claude Code (or Codex) in the folder with adlib's director instructions added to its system prompt and your request as the first message.
+- `adlib make "a TikTok ad for https://myapp.com"` runs Claude Code for you without its chat window: each adlib step is shown as it happens, the agent's questions appear in your terminal and your answers go back to it. `--cap 10` means you accept autopilot up to US$10. adlib still never calls a language model itself: it launches the agent you already have, signed in with your account.
+
 ## v0.6.1 (2026-12-01)
 
 ### More image and video models
