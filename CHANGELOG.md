@@ -2,6 +2,13 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.6.4 (2026-12-01)
+
+### Craft skills for your agent
+- Seven craft guides your agent reads before the creative work: hooks and ad scripts, UGC, prompting video models (Veo, Kling, Seedance, Runway and more), storyboards, edit rhythm for short-form, motion design (type and color) and sound. Any agent reads them with `adlib docs craft-hooks` (and the others); Claude Code gets them as skills (`adlib-hooks`, `adlib-ugc`…), installed with the installer, `adlib agent install` or the first `adlib start`.
+- adlib's subagents in Claude Code use them: the copywriter reads hooks and UGC, the prompt writer reads prompting and storyboards, the reviewer checks edit rhythm (the mute test, framing, safe areas) and the motion designer reads motion design.
+- Written by limaresearch from the best public sources (fal, HeyGen HyperFrames, Motion-Creative, Anthropic, ElevenLabs and the model makers' prompting guides), summarized in our own words; see docs/ATTRIBUTION.md.
+
 ## v0.6.3 (2026-12-01)
 
 ### More agents, and a team inside Claude Code
