@@ -2,6 +2,10 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.5.3 (2026-12-01)
+
+- Fixed: the final render failed ("No such file or directory") for formats that do not ask for a logo when the project had none, such as `short-story`.
+
 ## v0.5.2 (2026-11-29)
 
 ### Fixes from a QA run
