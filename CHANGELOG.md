@@ -2,6 +2,14 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.6.3 (2026-12-01)
+
+### More agents, and a team inside Claude Code
+- `adlib start` opens any of these coding agents ready to direct a video: Claude Code, Codex, Grok Build, Qwen Code, Gemini CLI, Hermes, OpenCode, Amp and Cursor (`--agent <name>`; by default the first one installed). Grok Build and Qwen Code get adlib's instructions as a system prompt; the others in the first message, and they read the project's AGENTS.md.
+- With Claude Code, adlib brings a team of subagents: a copywriter for concepts, a prompt writer, a reviewer that checks every clip with fresh eyes (never the one who made it) and a motion designer for custom scenes. Only adlib's own commands are pre-approved, so it stops asking permission for each step; spending still needs your OK.
+- `adlib make` also runs Grok Build and Qwen Code.
+- adlib never turns on an agent's skip-permissions mode.
+
 ## v0.6.2 (2026-12-01)
 
 ### Start from your terminal
