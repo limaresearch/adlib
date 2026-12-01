@@ -2,6 +2,21 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.6.0 (2026-12-01)
+
+### Longer generated shots
+- A generated shot can now be longer than what the video model makes in one clip: adlib makes it as several clips in a row, each starting on the last frame of the one before, and joins them. A 30-second shot on a model that makes 10 seconds is three clips. The plan, the estimate and the ledger count every clip, and a chain that stops (a failed job or the budget cap) continues from the next clip without paying again for the ones already made.
+
+### Long videos
+- Videos can now last up to 30 minutes (before: 3). `adlib init <name> --seconds 600` makes a 10-minute story or spot: every beat becomes as many shots as it needs, each with its own prompt, and the whole cost is quoted before anything is spent.
+- A busy provider no longer stops a long run: adlib sends a few jobs at a time, waits as long as the provider asks when it answers "too many requests" (Retry-After, or Gemini's retry delay), and sends the same job again. Refused submissions are never charged; jobs that could not be sent are listed for the next run.
+- A music track shorter than the video loops under it, so any music model works for long videos.
+
+### Content, not only ads
+- Three formats for fitness and training content, built on the trainer's own recording: `exercise-howto` (one exercise with its form cues and the common mistake, 9:16, 30 s), `workout-routine` (four exercises with rest timers, 9:16, 60 s) and `guided-session` (a follow-along class of up to three minutes, 16:9, with nothing written on screen).
+- A new motion template, `timer`: a ring counting down with the exercise, its sets and reps, and what comes next.
+- Formats can bring their own finish: `guided-session` uses `clean` (no captions, no hook, no end card, no logo) unless you choose another with `adlib style`.
+
 ## v0.5.3 (2026-12-01)
 
 - Fixed: the final render failed ("No such file or directory") for formats that do not ask for a logo when the project had none, such as `short-story`.
