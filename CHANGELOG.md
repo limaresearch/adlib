@@ -2,6 +2,17 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.7.0 (2026-12-01)
+
+### Batches: many videos from one request
+- Ask for "10 UGC videos of my serum", "ads for my 10 products", "20 recipe videos from this CSV" or "this campaign in 5 languages": your agent writes one `batch.json` (shared defaults, one item per video, up to 50) and `adlib batch --check` validates it.
+- `adlib batch --init` creates one project per video with your shared brand (logo, photos, fonts, colors) and each item's facts already in its brief. Running it again skips the projects that exist.
+- One OK for the whole batch on autopilot: `adlib batch --approve` shows the cost of every video and the total, then every video runs with its own cap.
+- `adlib batch next` gives the next unfinished video and the progress, `adlib next` in the batch folder does the same, and `adlib batch status` shows each video's step, spend and final file and writes `batch.csv` for your ad manager.
+- Many videos of one product get a different take each: another creator, angle or hook, so every video tests something.
+- A video that waits for you (its cap reached, or a decision) does not hold up the batch: the others go on, and the batch tells you which ones wait and why.
+- `adlib make --batch` runs your coding agent on several videos at once (`--parallel 2` by default, up to 4).
+
 ## v0.6.6 (2026-12-01)
 
 - `adlib next` outside a project is no longer an error: it tells your agent how to start (ask what to make, pick a format, `adlib init`) and lists the adlib projects in the folders below, so `adlib start` in an empty folder begins cleanly.
