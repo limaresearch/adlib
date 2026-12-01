@@ -2,6 +2,10 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.6.6 (2026-12-01)
+
+- `adlib next` outside a project is no longer an error: it tells your agent how to start (ask what to make, pick a format, `adlib init`) and lists the adlib projects in the folders below, so `adlib start` in an empty folder begins cleanly.
+
 ## v0.6.5 (2026-12-01)
 
 ### Free generated shots are live
