@@ -2,6 +2,13 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.6.5 (2026-12-01)
+
+### Free generated shots are live
+- Free mode can now generate images and short clips with a free Hugging Face token: images with Z-Image Turbo (Alibaba Tongyi) and clips of up to 5 seconds with Wan 2.2 (Alibaba) at 480p, both open models under Apache-2.0, running on adlib's preview Spaces with your own daily ZeroGPU quota. Set it up once with `adlib auth huggingface-space` (see `adlib docs free`).
+- A free account covers about one or two clips a day (images cost much less); Hugging Face PRO gives 40 minutes a day. When the quota runs out, adlib keeps going with motion graphics and your footage.
+- Clearer error when a free clip runs out of GPU time: make the shot 4 seconds or less, or switch it to programmed.
+
 ## v0.6.4 (2026-12-01)
 
 ### Craft skills for your agent
