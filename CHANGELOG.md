@@ -2,6 +2,15 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.8.0 (2026-12-01)
+
+### Highlights from a long video
+- Turn a podcast, webinar, stream, interview or tutorial into short vertical clips for TikTok, Reels and Shorts: `adlib highlights <file-or-link>`. Your agent picks the best moments from the transcript; adlib cuts them locally, for free.
+- The transcript comes from the video's own captions or a subtitle file you give, then a Whisper you already have installed, and only then, if you want, ElevenLabs speech-to-text (about US$0.20 per hour of audio, shown before anything is spent).
+- Every clip starts and ends on a whole sentence, hooks in its first seconds and stands alone; `adlib highlights --check` catches cut sentences, overlaps and wrong lengths.
+- Clips come out 9:16 (or 4:5 and 1:1), center-cropped or with the whole picture over a blurred fill, with word-by-word captions from the transcript, a title on screen for the first seconds, your logo if you want and loudness ready for the platforms, plus a frame of each and `highlights.csv`.
+- Highlights is part of your adlib license, like every format.
+
 ## v0.7.0 (2026-12-01)
 
 ### Batches: many videos from one request
