@@ -2,6 +2,27 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.9.0 (2026-12-02)
+
+### Styles: whole videos drawn in code
+- Eight new styles draw every shot by code on your machine, frame by frame: no image or video model, no generation cost, the same result on every render.
+  - **Stick figures** (`stickman-explainer`, `stickman-short`): hand-drawn stick people that walk, run, jump, shrug and celebrate, with marker labels and comic timing.
+  - **Whiteboard** (`whiteboard-explainer`): black marker line art that draws itself, a hand that follows the tip, doodle icons, scribbles, charts and an eraser between ideas.
+  - **Paper cutout** (`cutout-story`): layered paper puppets that breathe, blink and talk, in parallax sets (office, street, cafe, skyline, sunset silhouettes) with bouncy name tags, stamps and counters.
+  - **Comic book** (`comic-story`): panels that open one by one, halftone shading, speech balloons, caption boxes, sound-effect lettering and page turns.
+  - **Isometric** (`isometric-explainer`): clean isometric worlds of buildings, devices, trucks and little people that build up block by block, with flows, data cards and counting numbers.
+  - **Documentary** (`documentary-short`, `documentary-film`): your photos or painted scenes with slow pans and 2.5D parallax, title and chapter cards, lower thirds, maps with routes, timelines, newspaper clippings, grain, letterbox and color grades.
+  - **Blocky 3D** (`blocky-story`): an original blocky 3D world in real 3D, with cube-headed characters, quests, coins, achievements and follow cameras.
+  - **3D explainer** (`explainer3d-whatif`): punchy "what if" shorts with stylized 3D people, props and sets, dolly and orbit moves, depth of field, impacts and big numbers.
+- Each shot is a scene your agent writes as JSON: a set, characters with poses, gestures and expressions, props, overlays, camera moves and transitions. Shots can follow the voice, starting and ending on a word or a sentence, with captions from the voice.
+- `adlib storyboard --check` measures every scene in the browser and catches text that does not fit, overlays covering each other or a face, things off screen and names the style does not have.
+- Sound effects come from the events of the scene (a stamp lands, a marker draws, a page turns), synthesized locally, with an ambience bed if you want one.
+- `adlib styles` lists the styles and their formats, `adlib styles <id>` shows a style's vocabulary, and `adlib styles <id> --scene <file> --video` previews a scene. Each style has its craft guide (`adlib docs craft-style-<id>`).
+- 3D styles use your GPU when there is one and fall back to software rendering when there is not.
+
+### Install
+- The installer now installs ffmpeg when it can (Homebrew on macOS, or the Linux package manager when it needs no password). When it cannot, it ends with an ACTION NEEDED block and the exact command to run.
+
 ## v0.8.1 (2026-12-01)
 
 ### Your library: reuse what you already paid for

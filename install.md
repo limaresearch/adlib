@@ -10,7 +10,7 @@ Paste this into Claude Code or Codex:
 Install adlib: run curl -fsSL https://github.com/limaresearch/adlib/releases/latest/download/install.sh | sh and follow what it prints.
 ```
 
-The installer prints a guide for the agent: it installs adlib's instructions for Claude Code (`~/.claude/skills/adlib/SKILL.md`) and Codex (`~/.codex/AGENTS.md`), checks ffmpeg and your PATH, and tells you to run `adlib setup` in your own terminal. Keys are typed there, never in the chat.
+The installer prints a guide for the agent: it installs adlib's instructions for Claude Code (`~/.claude/skills/adlib/SKILL.md`) and Codex (`~/.codex/AGENTS.md`), installs ffmpeg when it can (Homebrew on macOS, or the Linux package manager when no password is needed; otherwise it ends with the exact command to run), checks your PATH, and tells you to run `adlib setup` in your own terminal. Keys are typed there, never in the chat.
 
 ## macOS and Linux
 

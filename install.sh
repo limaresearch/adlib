@@ -8,6 +8,8 @@
 #   ADLIB_INSTALL_DIR  where to put the binaries; default: ~/.local/bin (no sudo)
 #   ADLIB_NO_YTDLP=1   do not install yt-dlp (used to fetch reference videos from links)
 #   ADLIB_NO_AGENT=1   do not install the coding-agent instructions
+#   ADLIB_NO_FFMPEG=1  do not try to install ffmpeg (Homebrew, or the Linux
+#                      package manager when no password is needed)
 #
 # Downloads adlib_<os>_<arch>.tar.gz and checksums.txt from the GitHub
 # release, verifies the SHA-256 and installs the binary. Asset names are
@@ -101,6 +103,62 @@ install_ytdlp() {
   say "  yt-dlp installed to $INSTALL_DIR/yt-dlp (update it with: yt-dlp -U)"
 }
 
+# install_ffmpeg is best effort: it uses the system package manager only
+# when that needs no password prompt (Homebrew on macOS, root or
+# passwordless sudo on Linux). Otherwise the guide asks for it clearly.
+install_ffmpeg() {
+  if [ "${ADLIB_NO_FFMPEG:-}" = "1" ] || command -v ffmpeg >/dev/null 2>&1; then
+    return 0
+  fi
+  brew_bin="$(command -v brew 2>/dev/null || true)"
+  [ -n "$brew_bin" ] || for b in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    [ -x "$b" ] && brew_bin="$b" && break
+  done
+  if [ -n "$brew_bin" ]; then
+    say "Installing ffmpeg with Homebrew (adlib needs it to render)…"
+    "$brew_bin" install ffmpeg >&2 || say "  brew install ffmpeg failed"
+  elif [ "$os" = linux ]; then
+    if [ "$(id -u)" = 0 ]; then
+      sudo_cmd=""
+    elif command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+      sudo_cmd="sudo -n"
+    else
+      return 0
+    fi
+    say "Installing ffmpeg (adlib needs it to render)…"
+    if command -v apt-get >/dev/null 2>&1; then
+      $sudo_cmd apt-get install -y ffmpeg >&2 || say "  apt-get install ffmpeg failed"
+    elif command -v dnf >/dev/null 2>&1; then
+      $sudo_cmd dnf install -y ffmpeg >&2 || say "  dnf install ffmpeg failed"
+    elif command -v pacman >/dev/null 2>&1; then
+      $sudo_cmd pacman -S --noconfirm ffmpeg >&2 || say "  pacman -S ffmpeg failed"
+    fi
+  fi
+  # Homebrew may not be on PATH yet in this shell.
+  for d in /opt/homebrew/bin /usr/local/bin /home/linuxbrew/.linuxbrew/bin; do
+    [ -x "$d/ffmpeg" ] && PATH="$d:$PATH" && export PATH && break
+  done
+  return 0
+}
+
+# ffmpeg_help prints the exact steps when ffmpeg is still missing.
+ffmpeg_help() {
+  say ""
+  say "!!! ACTION NEEDED: ffmpeg is not installed. adlib cannot render any video without it."
+  say "    Ask the user, then run the command for this system (it may ask for their password):"
+  if [ "$os" = darwin ]; then
+    say "    macOS with Homebrew:     brew install ffmpeg"
+    say "    macOS without Homebrew:  first install Homebrew from https://brew.sh :"
+    say "      /bin/bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
+    say "      then: brew install ffmpeg"
+  else
+    say "    Debian/Ubuntu:  sudo apt install -y ffmpeg"
+    say "    Fedora:         sudo dnf install -y ffmpeg"
+    say "    Arch:           sudo pacman -S ffmpeg"
+  fi
+  say "    Then check with: adlib doctor"
+}
+
 # guide prints what happens next. The installer is usually run by the
 # user's coding agent, so this text speaks to that agent: it is the whole
 # onboarding, no other page needed.
@@ -122,7 +180,7 @@ guide() {
   [ "$agent_ok" = 1 ] && say "- Your adlib instructions are installed (~/.claude/skills/adlib/SKILL.md and ~/.codex/AGENTS.md)."
   [ "$path_ok" = 1 ] || say "- $INSTALL_DIR is not on PATH: call adlib as $bin in this session, and tell the user to add to their shell profile: export PATH=\"$INSTALL_DIR:\$PATH\""
   if ! command -v ffmpeg >/dev/null 2>&1; then
-    say "- ffmpeg is missing and adlib needs it. Ask the user, then install it: macOS: brew install ffmpeg; Debian/Ubuntu: sudo apt install -y ffmpeg; Fedora: sudo dnf install -y ffmpeg."
+    say "- FIRST: ffmpeg is missing (see ACTION NEEDED at the end). Install it before anything else."
   fi
   say "- Now tell the user, in their language:"
   say "    1. Open your own terminal (not this chat) and run:  adlib setup"
@@ -132,6 +190,7 @@ guide() {
   say "    3. When setup is done, come back and ask: \"Make me an ad for my product\"."
   say "- Then check with: adlib doctor --json  (all ok = ready). To make an ad: adlib init <name> --format <id>, then adlib next --json."
   say "- Docs: https://adlib.limaresearch.com/docs · Help: support@limaresearch.com"
+  command -v ffmpeg >/dev/null 2>&1 || ffmpeg_help
 }
 
 main() {
@@ -140,6 +199,7 @@ main() {
   trap 'rm -rf "$tmp"' EXIT INT TERM
   install_adlib
   install_ytdlp
+  install_ffmpeg
   guide
 }
 
