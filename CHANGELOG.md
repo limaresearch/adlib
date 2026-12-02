@@ -2,6 +2,19 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.8.1 (2026-12-01)
+
+### Your library: reuse what you already paid for
+- Every image, clip, voice line, music bed and sound effect adlib generates is kept in your library, with its prompt, model, length, brand, project and cost.
+- Before paying for an asset, adlib looks there first. The same asset made earlier (same model, prompt, size and length) is reused for free, and the estimate and `adlib status` show what it saved.
+- Similar ones are listed for your agent to judge: when one fits, `adlib library use <id> --for shot:3` (or `sfx:<id>`, `music`) puts it in the project at no cost.
+- Images and clips show your product or a person, so they are reused on their own only within the same brand. Music, sound effects and voice lines are reused in any project.
+- Reuse is on by default. Say you want new ones and your agent adds `--fresh`, or turns it off with `adlib library off` (this project) or `adlib library off --global` (every project).
+- `adlib library` lists what you have (`--kind`, `--search`), `adlib library show <id>` gives the details and the file, `adlib library remove <id>` deletes one.
+
+### Storytelling craft
+- New craft skill `adlib-storytelling` (`adlib docs craft-storytelling`): put the brand inside a format viewers already know and break one prediction, hold a question to the end, write in pictures about the viewer's life, pay off every detail and make the video worth sending. The copywriter reads it for every concepts task.
+
 ## v0.8.0 (2026-12-01)
 
 ### Highlights from a long video
