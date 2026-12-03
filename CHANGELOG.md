@@ -2,6 +2,24 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.12.0 (2026-12-03)
+
+### Bigger kits: animals, vehicles and everyday things
+- The character styles (animated feature 3D, 3D explainer, claymation, blocky 3D, pop-up paper, paper cutout, hand-painted anime, watercolor, stick figures, whiteboard, pencil test, comic book, comic-shaded 3D, anime action, pixel art, isometric, flat explainer and collage) now draw many more things in their own look: animals that walk, fly or swim (dogs of several breeds, cats, birds, horses, cows, sheep, pigs, fish and more), vehicles that move (cars, buses, bikes, scooters, trucks, trains, planes, boats), dozens of everyday objects (phones, laptops, food, gifts, umbrellas, trophies, furniture, plants) and more kinds of people (chefs, doctors, workers, athletes, kids to elders).
+- `adlib styles <id>` lists everything a style can draw.
+
+### Draw what the style does not have
+- A style scene can now hold custom actors: anything the style's kit lacks (a dragon, a specific machine, a mascot) drawn by a small JS file in the project, `{"kind": "custom", "file": "motion/dragon.js"}`, and keyed like any actor (moves, poses, gestures, facing, fades, camera depth).
+- In three.js styles a custom actor is a real 3D object that joins the set's scene, with its lights, shadows and lens; it can ride water or hills under it.
+- The checks treat it like a kit actor: its box and head are measured for overlaps and off-screen problems, and a file that is missing, does not compile (with its line), has no draw function or fails while drawing is named with the field to fix.
+- `adlib docs styles` has a new section, When the kit does not have it, with a complete 2D dragon and a 3D boat to start from.
+
+### Hybrid videos: generated and code-drawn shots in one video
+- Any shot of a generated format (short-story, tiktok-launch, the product ads) can now be drawn by code in one of adlib's styles: `adlib plan --shot 3 --method style --style product3d`. It is how agencies mix CGI packshots with live action: your exact product with its real label, the price, the logo and the end card, next to generated people and places.
+- A style shot costs US$0 and never calls a provider. The plan says why it is drawn by code, and every estimate and `--confirm` total counts only the generated shots.
+- Your agent gets the style's vocabulary and the video's frame for that shot, and the storyboard check makes sure the scene is in the planned style and fits the frame.
+- Free means free: in a free project (`adlib free on`, `--free` or `--budget 0`) no shot is generated. Every shot is drawn by code or is your own footage, and the plan points to a style format (e.g. feature3d-story) or to style shots.
+
 ## v0.11.0 (2026-12-03)
 
 ### 3- and 6-month licenses
