@@ -2,6 +2,35 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.10.0 (2026-12-03)
+
+### 18 more styles drawn in code
+Every one draws the whole video on your machine, with no image or video model and no generation cost, like the first eight.
+
+**For social and marketing**
+- **Chat story** (`chatstory-texts`): a text conversation that plays out on screen, with typing dots, read ticks, reactions, replies and notification banners.
+- **Kinetic typography** (`kinetic-short`, `kinetic-wide`): words that slam, scale and stack in time with the voice, with color fields, counters and people grids, and no dead frames.
+- **Collage** (`collage-recap`): torn paper, polaroids, tape, stickers, ransom-note letters and stamps, landing with a stop-motion feel.
+- **Flat explainer** (`flatcorp-explainer`, `flatcorp-explainer-wide`): clean flat characters and animated app screens and dashboards, in your brand colors.
+- **Premium 3D product** (`product3d-commercial`): your product as a can, bottle, jar, tube, box or phone with your label, in glass, metal and plastic, with condensation, floating ingredients, light sweeps and callouts.
+- **Claymation** (`claymation-ad`): 3D clay with fingerprints, tool marks and stop-motion boil, in miniature sets.
+
+**For stories and channels**
+- **Animated feature 3D** (`feature3d-story`): warm stylized 3D characters with expressive eyes, rim light, depth of field and squash and stretch.
+- **Hand-painted anime** (`handpainted-story`): painted skies with towering clouds, wind in the grass and simple cel-shaded characters.
+- **Watercolor** (`watercolor-story`): scenes that paint themselves, with pigment that blooms and dries at the edges.
+- **Ink wash** (`inkwash-film`): brush strokes, misty mountains, a traveler and a seal stamp.
+- **Pop-up paper** (`popup-story`): a 3D pop-up book whose paper towns unfold layer by layer.
+- **Pencil test** (`pencil-test`): rough blue sketch to clean line, with boiling lines and frame numbers.
+- **Lo-fi loop** (`lofi-loop`): cozy rainy rooms that loop without a seam, for long study and relax videos.
+
+**For gaming, music and news**
+- **Pixel art** (`pixelart-story`): a 16-bit world with sprites, tiles, dialogue boxes, a HUD and chiptune sounds.
+- **Anime action** (`anime-hype`): speed lines, smears, impact frames, eye close-ups and a title slam.
+- **Comic-shaded 3D** (`halftone3d-action`): real 3D with halftone, ink lines and print misregistration, animated on twos.
+- **Neon 80s** (`synthwave-promo`): a glowing grid, a sliced sun, chrome and neon titles and VHS glitches.
+- **3D globe** (`globe-explainer`): a night Earth with routes, pins, data spikes and labels anchored to places.
+
 ## v0.9.0 (2026-12-02)
 
 ### Styles: whole videos drawn in code
