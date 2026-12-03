@@ -2,6 +2,30 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.11.0 (2026-12-03)
+
+### 3- and 6-month licenses
+- Besides the lifetime license, adlib now works with 3-month and 6-month licenses: one payment each, everything included, nothing renews or charges again.
+- `adlib license` shows which one you have. When a 3- or 6-month license ends, adlib says so clearly, stops making videos and keeps your projects and files; buy a new one or move to the lifetime license, then `adlib activate <new-key>`.
+
+### Cast: the same characters and places in every shot
+- `adlib cast add <name> --kind character|location|prop|style` records a recurring character, place, product or look, from your own photos or from a description your agent writes.
+- `adlib cast sheet <name>` makes its reference sheet (a character's turnaround and expressions, a place's establishing and detail views, a product's angles), with an estimate first.
+- Shots list the cast they show, and adlib sends each member's sheet, photos and description with every image request (and with video models that take reference images), within each model's limit.
+- The storyboard check catches a cast member a prompt names but does not list, unknown names and members without an image.
+- Your cast is kept for later projects of the same brand: `adlib cast use <name>` brings it in for free. Sheets are library images, so the same sheet is never paid twice.
+
+### Previs: plan a shot in 3D before paying for it
+- `adlib previs` draws a grey-box blocking frame of a generated shot on your machine, for free: mannequins at real heights in their poses, props at real sizes, the set and a real camera (lens in mm, height, shot size, over-the-shoulder). It also draws a depth map, an outline pass, a labeled board and a floor plan with the camera's field of view.
+- Name it in a shot's prompt (`"previs": "motion/03.previs.json"`) and `adlib storyboard` sends it to the image model as a guide: as a depth or outline control on models that take one (two new fal models), or as a reference image with an instruction to keep the composition. Composition, camera and poses come out as planned, so fewer paid takes are thrown away.
+- Shared layout files keep the same room and blocking across shots, and adlib warns when a cut crosses the 180-degree line. Read `adlib docs previs`.
+
+### Any style in any shape
+- Every code-drawn style can now be made in 9:16, 16:9, 4:5 or 1:1, drawn natively at that size, never cropped: a feature3d story for YouTube is `adlib init my-story --format feature3d-story --aspect 16:9`.
+- `adlib aspect 16:9` changes the frame of a project later, for free: the scenes are checked again for the new frame and every shot is drawn again. Captions follow the frame.
+- `adlib formats` and `adlib styles` list the frames each style format can be made in, and batches can set one `aspect` for every video.
+- The style guides now ask for motion in every shot (characters that walk and act, a camera that always moves, overlapping actions), so style videos stop feeling like slides.
+
 ## v0.10.0 (2026-12-03)
 
 ### 18 more styles drawn in code
