@@ -11,7 +11,7 @@ adlib is a CLI that your coding agent drives to take you from "I want an ad for 
 - **Voice and music.** Generated voice-over and music, your own recordings and tracks, or just the sound the video model made, mixed and leveled for social platforms.
 - **Videos drawn in code.** 26 styles (from stick figures, whiteboard and comics to chat stories, kinetic type, premium 3D product shots, watercolor, pixel art and anime action) draw every shot on your machine: no generation cost, the same result every time. `adlib styles` lists them.
 - **Your look.** Social captions with the hook on screen, a clean video with no text at all, or classic subtitles, with cuts or transitions.
-- **Your keys, your models.** Gemini API, Higgsfield, fal.ai (Wan, Kling, Seedance, MiniMax, Nano Banana), ElevenLabs, and for voice-over Inworld, Cartesia, Azure AI Speech and Speechify today; pick image, video, voice and music models separately with `adlib models` and `adlib use`.
+- **Your keys, your models.** Gemini API, Higgsfield, fal.ai (Wan, Kling, Seedance, MiniMax, Nano Banana), OpenAI (GPT Image, the images of ChatGPT), ElevenLabs, and for voice-over Inworld, Cartesia, Azure AI Speech and Speechify today; pick image, video, voice and music models separately with `adlib models` and `adlib use`.
 
 ## Install
 

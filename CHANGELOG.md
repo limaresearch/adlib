@@ -2,6 +2,28 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.13.0 (2026-12-05)
+
+### Free UGC personas, and new reactions of the same face
+- `adlib cast get` lists free UGC creator personas: fictional, AI-generated people, free for commercial use, each with a character sheet and short reaction clips (shock, laugh, disgust, confused, omg, skeptical, excited, tired). `adlib cast get <name>` installs one, `adlib cast use <name>` puts its clips in your project, ready for any shot, for free.
+- `adlib cast react <name>` makes a new reaction of a persona or any character of your cast in one command: the same face, a new emotion or setting, with your own image and video models. Estimate first, `--still-only` to approve the still cheaply, and the clip lands in `brand/footage/`.
+
+### OpenAI images
+- New image provider: OpenAI's GPT Image models, the images of ChatGPT, with your own OpenAI API key (`adlib auth openai`). High quality for photoreal creators and cast sheets (about US$0.05 an image), medium for cheaper drafts (about US$0.04).
+- Your cast and your own photos go along as references, up to 16 per image.
+
+### Reaction hook format
+- New `reaction-hook` format (9:16): a 1 to 2 second reaction of a persona under a big hook line, then your product demo, a short payoff and the offer.
+
+### Better free video: Wan 2.2 14B
+- Free mode and `adlib doctor` now pick Wan 2.2 14B on a public Hugging Face Space for free image-to-video clips (2 to 5 seconds, 9:16 or 16:9), using your own free Hugging Face quota.
+- Prompting tips for open models (Wan, LTX) in `adlib docs craft-video-prompting`.
+
+### Fixes
+- Commands running in parallel on one project no longer lose each other's spend: `adlib status` and the budget checks count every charge, cast sheets, stills and clips included.
+- Each command's `cost_usd` is its own cost, not what other commands spent at the same time.
+- Reaction stills: the guidance asks for one single moment (no collage or grid) and a propped-up phone for two-handed actions (no third hand). A still in another ratio is cropped to 9:16 before the clip.
+
 ## v0.12.0 (2026-12-03)
 
 ### Bigger kits: animals, vehicles and everyday things
