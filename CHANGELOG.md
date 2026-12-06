@@ -2,6 +2,25 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.14.0 (2026-12-06)
+
+### Your creators talk with a real voice: adlib cast talk
+- `adlib cast talk <name>` makes a talking head of a persona or any character of your cast: up to 40 words, read by your voice model (ElevenLabs or any other) and lip synced with a lipsync model. Podcast hosts, testimonials, explainers to the camera.
+- Add a `line` to `adlib cast react` and the reaction says it, up to 15 words, in the same voice.
+- Each character keeps its voice: the same person always sounds the same, in every reaction, talk and project.
+- New model kind, lipsync: LatentSync, Sync Lipsync 2.0, VEED Lipsync and Kling Lipsync on fal, plus talking heads from one photo (Kling AI Avatar, OmniHuman 1.5, VEED Fabric). Free: LatentSync on a public Hugging Face Space. `adlib models --kind lipsync`, then `adlib use`.
+- Estimate first, `--voice-only` to hear the voice for a few cents, `--still-only` to approve the frame.
+- A new talking base is made as long as the line, so it does not repeat. A talk on a shorter existing clip warns you before spending: that clip plays forward, then backward.
+
+### Your product in their hands
+- `adlib cast react` can put your own product, an outfit or any prop in the character's hands: list it in `"with": ["my-serum"]` in the reaction file and the still uses your product photo as a reference. A new product photo makes a new still.
+- It works with a spoken line too, and in the new base of `adlib cast talk`: a host holding your product while they talk.
+
+### Better prompts for products in hand and talking shots
+- The tasks of `adlib cast react` and `adlib cast talk` now ask for the product's size against the hand, sides named from the frame and a hand count in close-ups, so the product is not drawn too big and no third hand shows up.
+- With two people in the frame, only the speaker's mouth follows the voice.
+- New prompting rules in the craft guides (`adlib docs craft-video-prompting`, `adlib docs craft-ugc`): no ages in prompts, a new reference for a new state, and how to switch off what a reference shows.
+
 ## v0.13.0 (2026-12-05)
 
 ### Free UGC personas, and new reactions of the same face
