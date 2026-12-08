@@ -2,6 +2,11 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.16.0 (2026-12-08)
+
+### MAGI-2: 1080p takes of up to 30 s, and Sand AI as a provider
+- New video model: Sand AI's MAGI-2, image to video in one 1080p take of 4 to 30 s at US$0.08 a second, on Higgsfield (`higgsfield/sand/magi-2/image-to-video`) and straight from Sand AI with a new provider (`adlib auth sand`, then `adlib use sand/magi-2/image-to-video`). adlib asks for the format's aspect ratio with the sound off.
+
 ## v0.15.0 (2026-12-08)
 
 ### Happy Wan: up to 45 s in one take, and talking creators that move
