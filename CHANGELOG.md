@@ -2,6 +2,12 @@
 
 Every adlib release, newest first. To update, run `adlib update` (Homebrew: `brew upgrade --cask adlib`).
 
+## v0.15.0 (2026-12-08)
+
+### Happy Wan: up to 45 s in one take, and talking creators that move
+- New video model: Alibaba's Happy Wan, image to video in one take of up to 45 s, on fal (`fal/alibaba/happy-wan/image-to-video`) and on Higgsfield, where Happy Wan Prime is a higher tier (`higgsfield/alibaba/happy-wan/image-to-video`, `higgsfield/alibaba/happy-wan-prime/image-to-video`). adlib asks for 720p with its sound off. `adlib models --kind video`, then `adlib use`.
+- Happy Wan also makes your creators talk: `fal/alibaba/happy-wan/reference-to-video` takes one still and the voice of the line and makes a talking clip of up to 45 s, where the hands, body and setting move too, not only the mouth. US$0.10 a second at 720p. `adlib use fal/alibaba/happy-wan/reference-to-video`, then `adlib cast talk`.
+
 ## v0.14.0 (2026-12-06)
 
 ### Your creators talk with a real voice: adlib cast talk
